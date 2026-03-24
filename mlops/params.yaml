@@ -1,0 +1,4 @@
+training:
+  top_n: 5
+  collaborative_components: 20
+  random_state: 42

@@ -1,0 +1,30 @@
+project:
+  name: voyage-analytics
+  random_state: 42
+  top_n: 5
+
+paths:
+  raw_users: data/raw/users.csv
+  raw_flights: data/raw/flights.csv
+  raw_hotels: data/raw/hotels.csv
+  processed_dataset: data/processed/processed_travel_data.csv
+  feature_dataset: data/processed/feature_store.csv
+  models_dir: models
+  logs_dir: logs
+
+api:
+  timeout_seconds: 8
+  aviationstack_base_url: http://api.aviationstack.com/v1/flights
+  makcorps_base_url: https://api.makcorps.com/free
+  openweather_base_url: https://api.openweathermap.org/data/2.5/weather
+
+training:
+  test_size: 0.2
+  min_user_interactions: 3
+  collaborative_components: 20
+  collaborative_iterations: 10
+  mlflow_experiment: voyage_analytics_recommender
+
+filters:
+  max_weather_penalty: 0.15
+  min_rating_default: 3.5

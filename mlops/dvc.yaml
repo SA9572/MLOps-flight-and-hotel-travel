@@ -1,0 +1,24 @@
+stages:
+  ingest_preprocess:
+    cmd: python -m scripts.run_pipeline
+    deps:
+      - src/data/ingestion.py
+      - src/data/preprocessing.py
+      - src/features/feature_engineering.py
+      - data/raw/users.csv
+      - data/raw/flights.csv
+      - data/raw/hotels.csv
+    outs:
+      - data/processed/processed_travel_data.csv
+      - data/processed/feature_store.csv
+  train:
+    cmd: python -m scripts.run_pipeline
+    deps:
+      - src/models/content_based.py
+      - src/models/collaborative.py
+      - src/models/hybrid.py
+      - src/pipelines/train_pipeline.py
+      - data/processed/feature_store.csv
+    outs:
+      - models/hybrid_recommender.joblib
+      - models/train_feature_store.joblib

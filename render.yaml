@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: voyage-analytics
+    env: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt ; python -m scripts.run_pipeline
+    startCommand: uvicorn src.api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: AVIATIONSTACK_API_KEY
+        sync: false
+      - key: MAKCORPS_API_KEY
+        sync: false
+      - key: OPENWEATHER_API_KEY
+        sync: false
