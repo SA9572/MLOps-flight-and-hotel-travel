@@ -5,6 +5,11 @@ const hotelsTable = document.getElementById("hotelsTable");
 const weatherInfo = document.getElementById("weatherInfo");
 const demoBtn = document.getElementById("demoBtn");
 const apiUrlInput = document.getElementById("apiUrl");
+const submitBtn = document.getElementById("submitBtn");
+const totalCount = document.getElementById("totalCount");
+const flightCount = document.getElementById("flightCount");
+const hotelCount = document.getElementById("hotelCount");
+const updatedAt = document.getElementById("updatedAt");
 
 if (apiUrlInput && window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost") {
   apiUrlInput.value = window.location.origin;
@@ -13,6 +18,29 @@ if (apiUrlInput && window.location.hostname !== "127.0.0.1" && window.location.h
 function setStatus(message, isError = false) {
   statusEl.textContent = message;
   statusEl.classList.toggle("error", isError);
+}
+
+function setLoading(isLoading) {
+  if (!submitBtn) {
+    return;
+  }
+  submitBtn.disabled = isLoading;
+  submitBtn.textContent = isLoading ? "Loading..." : "Get Recommendations";
+}
+
+function updateSummary(flights, hotels) {
+  if (flightCount) {
+    flightCount.textContent = String(flights.length);
+  }
+  if (hotelCount) {
+    hotelCount.textContent = String(hotels.length);
+  }
+  if (totalCount) {
+    totalCount.textContent = String(flights.length + hotels.length);
+  }
+  if (updatedAt) {
+    updatedAt.textContent = new Date().toLocaleTimeString();
+  }
 }
 
 function asMoney(value) {
@@ -72,19 +100,27 @@ function renderWeather(weather) {
     return;
   }
 
+  const source = weather.source ? String(weather.source).toUpperCase() : "LIVE";
+  const when = weather.fetched_at ? new Date(weather.fetched_at).toLocaleTimeString() : new Date().toLocaleTimeString();
+
   weatherInfo.innerHTML = `
     <strong>${weather.city ?? "Unknown City"}</strong>
     <span>${weather.description ?? "No description"}</span>
     <span>Temp: ${weather.temperature ?? "-"} C</span>
     <span>Humidity: ${weather.humidity ?? "-"}%</span>
     <span>Rain: ${weather.rain ?? "-"} mm</span>
+    <span>Source: ${source}</span>
+    <span>Updated: ${when}</span>
   `;
 }
 
 function renderResponse(payload) {
-  flightsTable.innerHTML = buildFlightsRows(payload.recommended_flights || []);
-  hotelsTable.innerHTML = buildHotelRows(payload.recommended_hotels || []);
+  const flights = payload.recommended_flights || [];
+  const hotels = payload.recommended_hotels || [];
+  flightsTable.innerHTML = buildFlightsRows(flights);
+  hotelsTable.innerHTML = buildHotelRows(hotels);
   renderWeather(payload.weather_info || {});
+  updateSummary(flights, hotels);
 }
 
 async function fetchRecommendations() {
@@ -97,6 +133,7 @@ async function fetchRecommendations() {
   };
 
   setStatus("Requesting recommendations...");
+  setLoading(true);
 
   const response = await fetch(`${apiUrl}/recommend`, {
     method: "POST",
@@ -112,6 +149,7 @@ async function fetchRecommendations() {
   const data = await response.json();
   renderResponse(data);
   setStatus("Recommendation request completed.");
+  setLoading(false);
 }
 
 function loadDemoData() {
@@ -169,6 +207,7 @@ form.addEventListener("submit", async (event) => {
     await fetchRecommendations();
   } catch (error) {
     setStatus(error.message || "Failed to get recommendations.", true);
+    setLoading(false);
   }
 });
 

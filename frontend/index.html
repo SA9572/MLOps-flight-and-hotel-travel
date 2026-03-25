@@ -7,41 +7,53 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="/frontend/styles.css" />
 </head>
 <body>
   <div class="background-orb orb-a"></div>
   <div class="background-orb orb-b"></div>
+  <div class="background-pattern" aria-hidden="true"></div>
 
   <main class="page">
     <header class="hero reveal">
-      <p class="eyebrow">Flight + Hotel Recommendations</p>
+      <div class="hero-top">
+        <p class="eyebrow">Flight + Hotel Recommendations</p>
+        <span class="badge">Live AI Planner</span>
+      </div>
       <h1>Voyage Analytics</h1>
       <p class="hero-copy">
-        A production-style recommendation system blending machine learning, live travel APIs,
-        and operational MLOps workflows.
+        Plan smarter trips with ML-powered suggestions enriched by live weather and travel APIs.
       </p>
       <div class="stats-row">
-        <article class="stat-card">
-          <h2>Hybrid Engine</h2>
-          <p>Content + Collaborative Filtering</p>
+        <article class="stat-card card-a">
+          <h2 id="totalCount">0</h2>
+          <p>Total Suggestions</p>
         </article>
-        <article class="stat-card">
-          <h2>Real-Time APIs</h2>
-          <p>Aviationstack, MakCorps, OpenWeather</p>
+        <article class="stat-card card-b">
+          <h2 id="flightCount">0</h2>
+          <p>Flights</p>
         </article>
-        <article class="stat-card">
-          <h2>Tracked + Tested</h2>
-          <p>MLflow, DVC, Pytest, Docker, CI</p>
+        <article class="stat-card card-c">
+          <h2 id="hotelCount">0</h2>
+          <p>Hotels</p>
+        </article>
+        <article class="stat-card card-d">
+          <h2 id="updatedAt">-</h2>
+          <p>Last Updated</p>
         </article>
       </div>
     </header>
 
     <section class="panel reveal" aria-labelledby="recommend-title">
       <div class="panel-header">
-        <h2 id="recommend-title">Try a Recommendation Request</h2>
-        <label class="api-url-label" for="apiUrl">API Base URL</label>
-        <input id="apiUrl" type="text" value="http://127.0.0.1:8000" />
+        <div>
+          <h2 id="recommend-title">Plan Your Trip</h2>
+          <p class="panel-subtitle">Fill your trip details and get ranked travel options instantly.</p>
+        </div>
+        <div class="api-url-group">
+          <label class="api-url-label" for="apiUrl">API Base URL</label>
+          <input id="apiUrl" type="text" value="http://127.0.0.1:8000" />
+        </div>
       </div>
 
       <form id="recommendForm" class="form-grid">
@@ -51,12 +63,12 @@
         </label>
 
         <label>
-          Budget
+          Budget (USD)
           <input type="number" id="budget" min="1" step="0.01" value="2500" required />
         </label>
 
         <label>
-          Location
+          Destination
           <input type="text" id="location" value="Sao Paulo" required />
         </label>
 
@@ -80,48 +92,55 @@
         <div id="weatherInfo" class="weather-placeholder">No weather data yet.</div>
       </article>
 
-      <article class="panel">
-        <h3>Recommended Flights</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Travel Code</th>
-                <th>Route</th>
-                <th>Type</th>
-                <th>Price</th>
-                <th>Score</th>
-              </tr>
-            </thead>
-            <tbody id="flightsTable">
-              <tr><td colspan="5" class="placeholder">Submit the form to see flight recommendations.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </article>
+      <div class="results-grid">
+        <article class="panel">
+          <h3>Recommended Flights</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Travel Code</th>
+                  <th>Route</th>
+                  <th>Type</th>
+                  <th>Price</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody id="flightsTable">
+                <tr><td colspan="5" class="placeholder">Submit the form to see flight recommendations.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
 
-      <article class="panel">
-        <h3>Recommended Hotels</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Travel Code</th>
-                <th>Hotel</th>
-                <th>Location</th>
-                <th>Total</th>
-                <th>Score</th>
-              </tr>
-            </thead>
-            <tbody id="hotelsTable">
-              <tr><td colspan="5" class="placeholder">Submit the form to see hotel recommendations.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </article>
+        <article class="panel">
+          <h3>Recommended Hotels</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Travel Code</th>
+                  <th>Hotel</th>
+                  <th>Location</th>
+                  <th>Total</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody id="hotelsTable">
+                <tr><td colspan="5" class="placeholder">Submit the form to see hotel recommendations.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel reveal note-panel">
+      <h3>Presentation Tip</h3>
+      <p>Use Load Demo Data for instant output, then run one live request to show real-time API integration.</p>
     </section>
   </main>
 
-  <script src="app.js"></script>
+  <script src="/frontend/app.js"></script>
 </body>
 </html>
