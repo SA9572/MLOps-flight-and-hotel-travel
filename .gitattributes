@@ -1,4 +1,7 @@
 my_large_model.joblib filter=lfs diff=lfs merge=lfs -text
+hybrid_recommender.joblib filter=lfs diff=lfs merge=lfs -text
+train_feature_store.joblib filter=lfs diff=lfs merge=lfs -text
+trained_model.pkl filter=lfs diff=lfs merge=lfs -text
 *.pkl filter=lfs diff=lfs merge=lfs -text
 *.joblib filter=lfs diff=lfs merge=lfs -text
 *.csv filter=lfs diff=lfs merge=lfs -text
